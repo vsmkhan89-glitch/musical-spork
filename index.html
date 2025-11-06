@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JASMEEN BANO</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #121212; /* Dark background */
+      margin: 0;
+      padding: 20px;
+      color: #ffffff;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      color: #ff79c6; /* heading color */
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); /* 2 images per row */
+      gap: 20px;
+      justify-items: center;
+    }
+
+    /* Mobile responsive: 1 column */
+    @media (max-width: 600px) {
+      .gallery {
+        grid-template-columns: 1fr; /* single column */
+      }
+    }
+
+    .gallery-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .gallery img {
+      width: 200px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: transform 0.3s;
+      box-shadow: 0 0 10px #000;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    .caption {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #bbbbbb; /* caption color for dark bg */
+    }
+
+    /* Popup modal */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8); /* dark overlay */
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      flex-direction: column; /* To stack image and button */
+    }
+
+    .popup-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        max-width: 90%;
+        max-height: 90%;
+        position: relative;
+    }
+
+    .popup img {
+      max-width: 100%;
+      max-height: 80vh; /* Adjust height for button space */
+      border-radius: 25px; /* round rectangle */
+      box-shadow: 0 0 20px #fff;
+      object-fit: contain;
+    }
+
+    .popup span {
+      position: absolute;
+      top: 20px;
+      right: 40px;
+      font-size: 40px;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .download-btn {
+        margin-top: 20px;
+        padding: 10px 20px;
+        background-color: #ff79c6; /* Pink button */
+        color: #121212;
+        text-decoration: none;
+        border-radius: 10px;
+        font-weight: bold;
+        transition: background-color 0.3s;
+    }
+
+    .download-btn:hover {
+        background-color: #ffb8e6;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>재스민 바노 💝</h2> <div class="gallery" id="gallery">
+    <div class="gallery-item">
+      <img src="https://ik.imagekit.io/4nnoncbxp/IMG_20251003_212332_990.jpg?updatedAt=1759506848120" alt="img1">
+      <div class="caption">코리안 언어 1</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://ik.imagekit.io/4nnoncbxp/IMG_20251003_212333_701.jpg?updatedAt=1759506847036" alt="img2">
+      <div class="caption">코리안 언어 2</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://ik.imagekit.io/4nnoncbxp/IMG_20251003_212333_458.jpg?updatedAt=1759506847031" alt="img3">
+      <div class="caption">코리안 언어 3</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://ik.imagekit.io/4nnoncbxp/5f7442e8-c7fc-4366-b095-f497742131e8.jpg?updatedAt=1759508765425" alt="img4">
+      <div class="caption">코리안 언어 4</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://ik.imagekit.io/4nnoncbxp/a048a752-9643-4d4e-aa54-8c349851f201.jpg?updatedAt=1759508765254" alt="img5">
+      <div class="caption">코리안 언어 5</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://ik.imagekit.io/4nnoncbxp/41ad5e88-b85e-4821-9ae4-466e0c56a6fa.jpg?updatedAt=1759508298872" alt="img6">
+      <div class="caption">코리안 언어 6</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://ik.imagekit.io/4nnoncbxp/80d08ed6-ddc8-4745-8193-aec4989c7122.jpg?updatedAt=1759508298866" alt="img7">
+      <div class="caption">코리안 언어 7</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://ik.imagekit.io/4nnoncbxp/732c27fe-8f2b-4bf5-9f74-5feb54f0a549.jpg?updatedAt=1759508298874" alt="img8">
+      <div class="caption">코리안 언어 8</div>
+    </div>
+  </div>
+
+  <div class="popup" id="popup">
+    <span onclick="closePopup()">&times;</span>
+    <div class="popup-content">
+        <img id="popup-img" src="">
+        <a id="download-btn" class="download-btn" href="#" download>Download Image</a>
+    </div>
+  </div>
+
+  <script>
+    const galleryItems = document.querySelectorAll(".gallery-item img");
+    const popup = document.getElementById("popup");
+    const popupImg = document.getElementById("popup-img");
+    const downloadBtn = document.getElementById("download-btn"); // New: Get the download button
+
+    galleryItems.forEach(img => {
+      img.addEventListener("click", function() {
+        const imgSrc = this.src;
+        const imgAlt = this.alt;
+
+        popupImg.src = imgSrc;
+        popup.style.display = "flex";
+
+        // Update the download link attributes
+        downloadBtn.href = imgSrc;
+        // Set a filename for the downloaded image
+        downloadBtn.download = 'JASMEEN_BANO_' + imgAlt + '.jpg'; 
+      });
+    });
+
+    function closePopup() {
+      popup.style.display = "none";
+    }
+
+    // Optional: Close popup when clicking outside the image/button
+    popup.addEventListener('click', function(e) {
+        if (e.target === popup) {
+            closePopup();
+        }
+    });
+
+  </script>
+
+</body>
+</html>
